@@ -1,6 +1,6 @@
 # Salescrow — Competitive Research & Product Requirements Document
 
-**Status:** Draft v1 · **Owner:** TBD · **Last updated:** 2026-12-26
+**Status:** Draft v1.1 · **Owner:** TBD · **Last updated:** 2026-12-27 (v1.1 adds AI Search Visibility / GEO)
 
 ---
 
@@ -60,6 +60,17 @@ Looking at the highest-converting one-product stores (Death Wish Coffee, BlendJe
 - Product/Offer/Review/FAQ structured data is recommended (not strictly required to rank, but needed for rich results — star ratings, FAQ accordions, price snippets).
 - Single-goal pages with a clear, visible, single CTA out-perform multi-CTA pages in every practitioner guide reviewed.
 
+### 1.8 AI search visibility (GEO) baseline — what's real right now
+
+"AI SEO" / Generative Engine Optimization is the newest and least settled part of this category, so the facts matter more than the hype:
+
+- **`llms.txt` is not a confirmed standard.** It's a proposed file format, not something any major AI platform (OpenAI, Google, Anthropic, Perplexity) has publicly confirmed it uses to decide what to cite. Anthropic publishes its own `llms.txt` but doesn't say its crawlers read others'. Google has stated it does **not** use the file for AI Overviews. Treat it as a free hedge, not a lever.
+- **`robots.txt` is the only real access control, and it's weak.** OpenAI's GPTBot honors `robots.txt`. But `robots.txt` is all-or-nothing — it can't say "index this but don't train on it" — and an independent 2025 Duke University study found several categories of AI-related crawlers never request `robots.txt` at all before scraping. Blocking isn't guaranteed, and allowing isn't guaranteed to help either.
+- **What actually moves AI-answer citation, per current GEO practice:** structured, factual, extractable content beats narrative marketing prose. AI engines favor pages with Product/FAQ/Review schema, answer-first paragraphs under question-phrased headers, complete per-SKU attributes, and consistent entity naming (same product/brand name and price everywhere, not just in copy). Third-party signals — reviews, "X vs. Y" comparison content, Reddit/Quora-style community mentions — are repeatedly cited as high-weight inputs that no single product page can fully control on its own.
+- **Platforms differ.** Google AI Overviews leans more on classic SEO ranking/authority signals; ChatGPT and similar assistants lean more on structured data and entity consistency. Optimizing for one doesn't automatically win the other.
+- **Measuring presence is noisy.** A January 2026 SparkToro/Gumshoe.ai study found the same brand list repeats in **under 1%** of identical, repeated AI-assistant queries. A single check of "does the AI mention my product" is not a reliable signal — it has to be sampled repeatedly to mean anything. This is why a dedicated AI-visibility tracking category now exists (Ahrefs Brand Radar, Semrush AI Visibility, Otterly.ai, Brand24, and others), tracking mentions/citations/share-of-voice/sentiment across ChatGPT, Gemini, Perplexity, Copilot, and Google AI Overviews.
+- **Bottom line for this PRD:** we can make every funnel *technically* ready to be cited (structured, consistent, crawlable, answer-shaped), but we cannot promise *placement* in any AI engine's answers — nobody honest in this space can. The requirements below reflect that distinction.
+
 ### Sources
 
 - [10 Best ClickFunnels Alternatives for 2026](https://cartflows.com/blog/clickfunnels-alternatives/)
@@ -85,6 +96,14 @@ Looking at the highest-converting one-product stores (Death Wish Coffee, BlendJe
 - [Klaviyo — Create an Abandoned Cart Flow](https://help.klaviyo.com/hc/en-us/articles/115002779411-Create-an-Abandoned-Cart-Flow)
 - [Search Engine Journal — Landing Page SEO Checklist](https://www.searchenginejournal.com/make-the-right-landing-page-rank-seo-checklist/253639/)
 - [Loopex Digital — Landing Page SEO Checklist](https://www.loopexdigital.com/checklist/landing-page-seo-checklist)
+- [Search Engine Land — Meet llms.txt, a proposed standard for AI website content crawling](https://searchengineland.com/llms-txt-proposed-standard-453676)
+- [Ahrefs — What is llms.txt](https://ahrefs.com/blog/what-is-llms-txt)
+- [BigCommerce — Ecommerce GEO: How to Optimize for AI-Powered Search Experiences](https://www.bigcommerce.com/blog/ecommerce-geo/)
+- [GoFish Digital — Retrieval-Ready Content for Ecommerce Generative Engine Optimization](https://gofishdigital.com/blog/retrieval-ready-content-for-ecommerce-generative-engine-optimization/)
+- [Nudge — Generative Engine Optimization for Commerce Brands](https://www.nudgenow.com/blogs/generative-engine-optimization-commerce-brands)
+- [HubSpot — AI Search Analytics Tools](https://blog.hubspot.com/marketing/ai-search-analytics-tools)
+- [Brand24 — AI Brand Visibility Tracking Tools](https://brand24.com/blog/ai-brand-visibility-tracking-tools/)
+- [Ahrefs — Best AI Visibility Tools](https://ahrefs.com/blog/best-ai-visibility-tools)
 
 ---
 
@@ -101,6 +120,7 @@ Anyone selling **one product** — a course, an ebook, a piece of software, a si
 3. **Tool consolidation:** **80%** of funnel owners run page, checkout, upsell/order-bump, SEO, and remarketing entirely inside Salescrow for v1-covered use cases, without needing to wire in Zapier, a separate ESP, or manual ad-pixel setup.
 4. **Organic visibility, out of the box:** **50%** of published funnels are indexed with valid Product/Offer/FAQ structured data and a "Good" Core Web Vitals rating within 7 days of publish — with zero code touched by the merchant.
 5. **Remarketing capture:** **90%** of visitors who reach checkout but don't convert are automatically enrolled in a remarketing sequence (email/SMS and/or synced ad audience) with zero manual flow-building.
+6. **AI answer-engine readiness (directional, not committed):** every published funnel is technically citation-ready by default — structured, entity-consistent, answer-first content with AI-crawler access configured. Actual *presence* in ChatGPT/Google AI Overviews/Perplexity answers is tracked from Phase 2 onward as a leading indicator, not promised as a launch goal — this channel is too new and too volatile to commit a hard number to yet (see Part 1, §1.8, and Success Metrics).
 
 ### Non-Goals (v1)
 
@@ -110,6 +130,7 @@ Anyone selling **one product** — a course, an ebook, a piece of software, a si
 4. **Course/community/LMS infrastructure** (cohorts, drip content, community feeds) — digital products are delivered as downloads/license keys/access links, not as a full learning platform. *(Rationale: that's Kajabi's and Thinkific's business; building it would roughly double scope for a segment we're not targeting first.)*
 5. **Public marketplace or built-in affiliate network** — no product discovery marketplace, no affiliate recruiting/management in v1. *(Rationale: needs its own trust, fraud, and payout infrastructure; premature before the core funnel loop is proven.)*
 6. **Full warehouse/3PL/multi-location inventory** — v1 ships simple per-SKU stock count and "sold out" logic for physical goods, not multi-warehouse allocation or carrier-rate shopping. *(Rationale: most single-product sellers fulfill from one location; deeper logistics is a fast-follow once physical-goods demand is proven.)*
+7. **Guaranteed placement or ranking inside AI-generated answers** (ChatGPT, Google AI Overviews, Perplexity, etc.) — Salescrow makes funnels technically citation-ready; it does not and cannot promise that any AI engine will surface or cite a given funnel, since that's controlled by third-party model providers, not us. *(Rationale: no honest vendor in the GEO/AI-visibility space can promise placement — this mirrors the same posture we take on classic SEO rankings.)*
 
 ### User Stories
 
@@ -120,6 +141,8 @@ Anyone selling **one product** — a course, an ebook, a piece of software, a si
 - As a merchant selling a physical product, I want to set stock quantity and shipping options so that my funnel automatically shows "sold out" and stops taking orders I can't fulfill.
 - As a merchant selling a digital product, I want secure, automatic delivery of a download link or license key immediately after payment, so that I don't have to fulfill orders manually.
 - As a merchant, I want my funnel to publish with SEO metadata, structured data, and a sitemap entry automatically, so that I don't need to hire an SEO specialist or touch code.
+- As a merchant, I want my funnel's content written so AI assistants like ChatGPT, Gemini, and Perplexity can read and cite it accurately, so that I show up when someone asks an AI for a recommendation, not just when they type into Google.
+- As a merchant, I want to know whether my product gets mentioned when someone asks an AI assistant about products like mine, so that I know if that channel is working at all.
 - As a merchant, I want visitors who abandon checkout to automatically receive a follow-up email/SMS sequence and be added to a retargeting audience on my connected ad accounts, so that I recover lost sales without building the flow myself.
 - As a merchant, I want to see which funnel step is losing the most visitors, so that I know what to fix first.
 - As a merchant, I want the AI to propose and run a specific A/B test on my underperforming step and tell me the result in plain language, so that I can improve conversion without knowing what a p-value is.
@@ -162,11 +185,19 @@ Anyone selling **one product** — a course, an ebook, a piece of software, a si
 - Digital product delivery: automatic, secure download link or license key issued on successful payment.
 - Physical product basics: shipping address capture, flat or simple rate-based shipping cost, per-SKU stock count with automatic "sold out" state.
 
-**SEO**
-- Automatic generation of title tag, meta description, Open Graph tags, canonical URL, and Product/Offer schema markup for every published funnel.
+**SEO & AI Search Visibility (GEO)**
+- Automatic generation of title tag, meta description, Open Graph tags, canonical URL, and Product/Offer/FAQ/Review schema markup for every published funnel.
   - *Acceptance:* Published page passes Google's Rich Results structured-data validation with zero errors.
 - Automatic sitemap entry and robots directives on publish.
 - Core Web Vitals target: published pages score "Good" (LCP < 2.5s, CLS < 0.1, INP < 200ms) on PageSpeed Insights for mobile, by default, with no manual optimization required.
+- **Answer-first content structure:** generated page copy leads with a direct one- to two-sentence answer to "what is this" and "who is it for" immediately under the H1, with question-phrased H2/H3 headers (e.g., "What's included," "How much does it cost," "Does it work for [use case]") — the structure GEO practitioner research consistently says AI engines extract from most reliably.
+  - *Acceptance:* Every generated page has a direct-answer block under the H1 and at least 3 question-phrased subheadings before publish.
+- **Entity consistency check:** product name, brand, and price must match exactly across visible page text, schema markup, and metadata.
+  - *Acceptance:* Automated pre-publish check blocks publishing if name/price/brand in schema don't match the visible page text.
+- **AI-crawler access control:** auto-published `robots.txt` with explicit, named directives for AI crawlers (GPTBot, Google-Extended, PerplexityBot, ClaudeBot, Applebot-Extended, CCBot, Bytespider, Amazonbot, and others as they emerge), with a merchant-facing toggle to allow/block per bot. Default policy is an open question (see Open Questions).
+  - *Acceptance:* Toggle state is reflected in the published `robots.txt` within 5 minutes of a change; in-product copy clearly discloses that `robots.txt` is honor-system only — some AI crawlers ignore it, and it can't distinguish "cite this" from "train on this."
+- **`llms.txt` publication:** auto-generate and publish a markdown `llms.txt` summarizing product name, description, price, policies, and FAQs, regenerated on every content change.
+  - *Acceptance:* File is valid markdown and labeled in-product as "best-effort / not a confirmed standard" — as of this writing no major AI platform has confirmed it uses this file to decide citations, so it ships as a free hedge, never marketed as a guaranteed visibility lever.
 
 **Remarketing (baseline)**
 - One-click install of Meta Pixel, TikTok Pixel, and Google Ads tag on every published funnel, firing standard events (PageView, ViewContent, AddToCart/InitiateCheckout, Purchase).
@@ -189,6 +220,8 @@ Anyone selling **one product** — a course, an ebook, a piece of software, a si
 - Downsell path (secondary offer shown on upsell decline), matching the branching pattern seen in ThriveCart/CartFlows research.
 - Team roles/permissions and multi-client workspaces for agency use (Persona D).
 - AI-generated FAQ and review-solicitation content drawn from real post-purchase buyer responses (not fabricated), to build the "page as full sales brochure" pattern identified in research.
+- **AI answer-engine visibility tracking:** periodically query major AI assistants (ChatGPT, Google AI Overviews/Gemini, Perplexity, Copilot, where API/terms of use allow) with category- and comparison-style prompts relevant to the merchant's product, and report whether, where, and how accurately the product is mentioned. Each check must run a prompt multiple times, not once — independent research found the same brand list repeats in under 1% of identical repeated runs — and results should be reported as a trend/range, not a single score.
+- **Third-party structured-data syndication:** push the same product facts that power on-page schema (name, price, specs, review snippet) to review/comparison surfaces AI engines are documented to weight heavily, where a partner integration exists — scoped to available partnerships, not guaranteed for every merchant.
 
 #### Future Considerations (P2)
 
@@ -198,6 +231,8 @@ Anyone selling **one product** — a course, an ebook, a piece of software, a si
 - Multi-warehouse/3PL inventory and carrier-rate shopping for physical goods at scale.
 - White-label/reseller mode for agencies.
 - LMS-style content delivery (drip modules, cohorts) if digital-product demand pushes that direction.
+- Full AI share-of-voice tracking (merchant vs. named competitors, sentiment trend over time) — the fuller version of the P1 visibility-tracking feature, once the lighter version is validated.
+- Automated competitor-comparison page generation ("[Product] vs. [Competitor]") — a high-signal GEO content type per research, held back from v1 pending the legal/compliance answer on AI-authored claims about competitors (see Open Questions).
 
 ### Success Metrics
 
@@ -207,6 +242,7 @@ Anyone selling **one product** — a course, an ebook, a piece of software, a si
 - **AI draft acceptance rate:** % of AI-generated copy/blocks kept without edit — target 60%+ (signals draft quality; tracked from week 1, reviewed monthly).
 - **Checkout completion rate:** % of checkout-starts that complete payment — target 55%+, benchmarked against category checkout-conversion claims (SamCart/ThriveCart positioning).
 - **SEO technical pass rate:** % of published funnels with zero structured-data errors and a "Good" Core Web Vitals score — target 90%+ at publish time.
+- **AI answer-engine presence (experimental):** % of tracked funnels mentioned accurately in at least one AI-assistant response to a category-relevant prompt, sampled across repeated prompt runs — no committed target at launch; tracked from Phase 2 onward purely to establish a baseline before any target is set.
 
 **Lagging indicators (weeks–months)**
 - **Revenue per funnel:** median 90-day revenue per published funnel, segmented by digital vs. physical product.
@@ -226,6 +262,8 @@ Measurement method: in-product analytics (funnel steps, revenue) cross-checked a
 - **(Engineering)** Can product-URL scraping (to auto-populate the AI generator from an existing listing) be done within each source platform's terms of service, or should v1 require direct manual input only?
 - **(Design/Engineering)** Does v1 AI generation include product imagery/video (AI-generated or enhanced), or is it copy- and layout-only with merchant-supplied media? This is a meaningful scope driver.
 - **(Engineering)** What's the acceptable cost-per-funnel-generation ceiling for the underlying AI model calls, and does that change if usage scales past early adopters?
+- **(Stakeholder/Engineering)** Should AI answer-engine visibility tracking (P1) be built in-house, or integrated/white-labeled from an existing AI-visibility vendor (e.g., Ahrefs Brand Radar, Semrush AI Visibility, Otterly.ai, Brand24)? This is a crowded, fast-moving category — building it ourselves may not be worth the opportunity cost against Phase 1/2 priorities.
+- **(Legal/Stakeholder)** What should the *default* AI-crawler access policy be for merchant funnels — opt-in (safer on data-use consent, but zero AI visibility unless the merchant acts) or opt-out (better default visibility, but exposes merchant product data to AI training/retrieval unless they notice and change it)? This needs a documented decision, not a silent default.
 - **(Stakeholder)** Is there a near-term relationship to other products in the portfolio (if any) that Salescrow should share infrastructure, payments, or customer base with, or is this a clean-sheet build?
 
 ### Timeline Considerations
